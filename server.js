@@ -1,8 +1,14 @@
 const express = require('express');
+const cors = require('cors'); 
 const app = express();
+
+// ALLOW ANY DOMAIN
+app.use(cors({
+  origin: '*' 
+}));
+
 app.use(express.json());
 
-// Secret Key read from environment variables, never hardcoded
 const SECRET = process.env.TURNSTILE_SECRET_KEY;
 
 app.post('/verify-turnstile', async (req, res) => {
@@ -24,6 +30,7 @@ app.post('/verify-turnstile', async (req, res) => {
     const data = await response.json();
     return res.json({ success: data.success === true });
   } catch (err) {
+    console.error(err);
     return res.status(503).json({ success: false });
   }
 });
